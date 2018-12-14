@@ -61,7 +61,8 @@ You can start all `Local-*` services with the following command:
 If you only want to setup the site-part of the production setup, your last preparation
 step is to copy `prod/haproxy/etc/haproxy.cfg.in` to `prod/haproxy/etc/haproxy.cfg.in`
 and replace `$PROMETHEUS_AUTH_TOKEN` with a token of your choice, e.g. the output of
-`pwgen -y -n 30 1`.
+`pwgen -y -n 30 1`. If you want your site to be monitored by an existing Portal-Setup
+ask the administrator of it for the used token.
 
 ```
 docker-compose --file docker-compose.site.yml up --detach --build
@@ -103,6 +104,12 @@ c249ffe81080  influxdb:1.7-alpine    "/entrypoint.sh infl…"  7 seconds ago  Up
 A named volume `portal_influxdb` is created to save the data of the *InfluxDB* instance,
 most likely its name will be `project_usage_portal_influxdb`, again depending on the
 value of `$PWD`.
+
+If you want to test your setup but do not have access to an OpenStack instance (yet) try
+the dummy mode of the prometheus
+[exporter](https://github.com/gilbus/OS_project_usage_exporter). See instructions below
+how to start a developer compose setup. All you have to do afterwards is to make your
+HAProxy instance available to your Global-Prometheus instance.
 
 ## Development Compose
 
