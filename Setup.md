@@ -7,7 +7,9 @@
 There are multiple points in the production where authentication is needed, i.e. login
 credentials for grafana and most importantly between the Portal-Prometheus and the local
 HAProxy instance. Unfortunately Prometheus does not support expansion of environment
-values inside its configuration (see prometheus/prometheus#2357). Therefore a small
+values inside its configuration (see
+[prometheus/prometheus#2357](https://github.com/prometheus/prometheus/issues/2357)).
+Therefore a small
 helper script `insert_production_placeholder.py` has been developed to assist you in
 this area.
 
