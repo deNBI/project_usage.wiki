@@ -5,37 +5,11 @@
 ### Credentials
 
 There are multiple points in the production where authentication is needed, i.e. login
-credentials for grafana and most importantly between the Portal-Prometheus and the local
+credentials for grafana and most importantly between the Portal-Prometheus and the site
 HAProxy instance. Unfortunately Prometheus does not support expansion of environment
 values inside its configuration (see
 [prometheus/prometheus#2357](https://github.com/prometheus/prometheus/issues/2357)).
-Therefore a small
-helper script `insert_production_placeholder.py` has been developed to assist you in
-this area.
-
-**! If you only want to setup a site continue at the next section !**
-
-Configuration files with placeholders for credentials can be recognized by their `*.in`
-extension and since the python `string.Template` was used the placeholder syntax is
-similar to bash variable syntax. All placeholders are stored collected inside the helper
-script along with a description, run `./insert_production_placeholders.py -h` to get an
-overview. Running `./insert_production_placeholders.py` will try to read your chosen
-values from the environment or you pass them as command line arguments. The following
-steps describe the recommended workflow:
-
-1. Generate a template to store all your credentials:
-
-```bash
-./insert_production_placeholders.py -g > .env
-```
-
-2. Insert your chosen values, i.e. use `pwgen` to generate secure passwords.
-3. Let the script build the config files by executing
-```bash
-# The enclosing brackets create a subshell and therefore prevent the environment
-# variables from being added to your environment.
-(source .env && ./insert_production_placeholders.py)
-```
+Therefore a few steps are necessary to get started.
 
 ### Site
 
@@ -56,14 +30,10 @@ OS_IDENTITY_API_VERSION=3
 ```
 (Possibly less values are needed, i would be glad about a pull request :wink:)
 
-
-If you only want to setup the site-part of the production setup, your last preparation
-step is to copy `prod/haproxy/etc/haproxy.cfg.in` to `prod/haproxy/etc/haproxy.cfg`
-and replace `$PROMETHEUS_AUTH_TOKEN` with a token of your choice, e.g. the output of
-`pwgen -y -n 30 1`. If you want your site to be monitored by an existing Portal-Setup
-ask the administrator of it for the used token.
-Additionally you are advised to change the credentials of the grafana container for your
-site, by editing `prod/site_grafana.env`.
+1. Copy `prod/haproxy/etc/haproxy.cfg.in` to `prod/haproxy/etc/haproxy.cfg`
+and replace `$PROMETHEUS_AUTH_TOKEN` with the token you received from the administrator
+of the portal prometheus instance.
+2. Copy `prod/grafana.env.in` to `prod/grafana.env` and insert credentials of your choice
 
 You can start all `Local-*` services with the following command:
 ```
@@ -89,6 +59,14 @@ curl $(docker inspect project_usage_exporter_1 | jq --raw-output \
 
 ### Portal
 
+1. Copy `prod/influx_db.env.in` to `prod/influx_db.env` and change the credentials
+2. Copy `prod/global_prometheus/prometheus.yml.in` to
+   `prod/global_prometheus/prometheus.yml` and replace the following placeholders:
+   - `$PROMETHEUS_AUTH_TOKEN`: A newly generated token, e.g. the output of `pwgen -yn 30 1`
+   - `$INFLUXDB_USER[_PASSWORT]`: The value chosen in the previous step
+3. Copy `prod/grafana.env.in` to `prod/grafana.env` and insert credentials of your choice
+
+Use the following command to start the portal service stack:
 ```bash
 docker-compose -f docker-compose.portal.yml \
                -f prod/docker-compose.portal.override.yml up -d --build
