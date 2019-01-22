@@ -201,7 +201,7 @@ As not the whole world should have access to the Prometheus Interface iptables a
 to limit the connections to including a single IP address from Bielefeld but further security actions are also necessary.
 
 <pre>iptables -A INPUT -s IPRANGE -d HOST_IP/32 -p tcp -m tcp --dport 9091 -m comment --comment "Prometheus webapi - accept" -j ACCEPT</pre>
-<pre>iptables -A INPUT -s 129.70.51.27/32 -d HOST_IP/32 -p tcp -m tcp --dport 9091 -m comment --comment "Prometheus webapi - accept" -j ACCEPT</pre>
+<pre>iptables -A INPUT -s IP_BIELEFELD/32 -d HOST_IP/32 -p tcp -m tcp --dport 9091 -m comment --comment "Prometheus webapi - accept" -j ACCEPT</pre>
 <pre>iptables -A INPUT -d HOST_IP/32 -p tcp -m tcp --dport 9091 -m comment --comment "Prometheus webapi - drop" -j DROP</pre>
 
 3 Query the desired information
