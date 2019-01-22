@@ -1,0 +1,3 @@
+# Prometheus setup for the federated de.NBI cloud
+This wiki entry contains the prometheus monitoring setup for the de.NBI cloud, especially for the
+cloud site Tübingen. A general wiki and more in detail how to use Docker container can be found [here](https://github.com/deNBI/project_usage/wiki). If you want to use Docker container follow the instructions there. In the following is described how to set up prometheus bare metal.
