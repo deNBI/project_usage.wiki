@@ -66,7 +66,7 @@ Choose a graph to test if everything works.
 
 
 ### Install the Prometheus OpenStack usage exporter
-The OpenStack usage exporter has been implemented by Tillmann Luettje an can be found [here](https://github.com/gilbus/OS_project_usage_exporter). All the following steps are performed as `root`.
+The OpenStack usage exporter has been implemented by Tilmann Luettje an can be found [here](https://github.com/gilbus/OS_project_usage_exporter). All the following steps are performed as `root`.
 
 1. Clone git repository
 <pre>git clone https://github.com/gilbus/OS_project_usage_exporter</pre>
