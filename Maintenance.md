@@ -31,6 +31,7 @@ Adding a new site/location to the monitoring setup is as simple as adding three 
       - targets: ['<URL_OF_THE_SITE_PROXY>']
         labels:
           location: <UNIQUE_NAME_OF_SITE>
+          location_id: <Id of the resource of the location/facility inside perun>
 ```
 
 Afterwards trigger a reload of the config file as described above.
