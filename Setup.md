@@ -63,4 +63,10 @@ curl $(docker inspect project_usage_exporter | jq --raw-output \
 
 ## Development Compose
 
-- TODO
+1. Insert the development credentials into your copy of ``.portal.default.env``
+2. Run ``bin/project_usage-compose.py dev up --detach``
+
+**Attention**: No volumes are mounted when using the *development* profile and therefore
+all data are discard on every restart.
+
+Take a look at [Introduction](introduction) for more information.
