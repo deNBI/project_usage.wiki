@@ -5,11 +5,9 @@ monitoring system. See the graphic below to understand how all components intera
 each other. This repository is part of the master thesis "Accounting and Reporting of
 OpenStack Cloud Instances via Prometheus".
 
-![](images/overview.png)
-
 ## Introduction/Tutorial
 
-[This page](introduction) shows you to follow query the services described in the master
+[This page](Introduction) shows you to follow query the services described in the master
 thesis so you can understand how the described concepts have been implemented/executed.
 
 ## Helper script
