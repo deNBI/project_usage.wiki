@@ -28,7 +28,8 @@ Note: This requires [jq](https://stedolan.github.io/jq/)
 
 ## Step by Step
 
-This steps assert two running dummy *Site* stacks, ``site-a`` and ``site-b``
+This steps assert two running dummy *Site* stacks, ``site-a`` and ``site-b``.
+Launch them via ``bin/project_usage-compose.py dev up -d``.
 
 ### Site Stack
 
