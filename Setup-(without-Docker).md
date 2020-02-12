@@ -196,6 +196,12 @@ Open the `/etc/haproxy/haproxy.cfg` file and enter the following lines
     acl valid_query urlp(match%5B%5D) %7Bjob%3D%22project_usages%22%2C__name__%3D~%22project_.%2A_usage%22%7D
     http-request deny if ! valid_query</pre>
 
+*  In older versions of HAProxy (e.g. 1.5.18) the syntax is slightly different and you have to adjust the following two lines in your `/etc/haproxy/haproxy.cfg` file to:
+
+<pre>http-response set-header Strict-Transport-Security max-age=15552000;\ includeSubDomains;\ preload;
+
+acl auth_header req.fhdr(Authorization) Bearer\ $BEARER_TOKEN</pre>
+
 2. Update `iptables` config
 As not the whole world should have access to the Prometheus Interface iptables are used
 to limit the connections to including a single IP address from Bielefeld but further security actions are also necessary.
@@ -207,4 +213,4 @@ to limit the connections to including a single IP address from Bielefeld but fur
 3 Query the desired information
 If everything is set up correctly you should now be able to access the Prometheus API and run the following curl query to get the results.
 
-<pre>curl 'YOUR_URL:9091/api/v1/series?match%5B%5D=%7Bjob%3D%22project_usages%22%2C__name__%3D~%22project_.%2A_usage%22%7D' -H 'Authorization:Bearer suv!a0ooy]e0boo[raGhee7Zee1pu'</pre>
+<pre>curl 'YOUR_URL:9091/api/v1/series?match%5B%5D=%7Bjob%3D%22project_usages%22%2C__name__%3D~%22project_.%2A_usage%22%7D' -H 'Authorization:Bearer $BEARER_TOKEN'</pre>
