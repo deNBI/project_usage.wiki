@@ -12,7 +12,10 @@ Therefore, a few steps are necessary to get started.
 
 ### Site
 
-You need to provide an `openrc` file (tested with `v3`) and save it as `usage-openrc` in your project_usage directory.
+First, you need to clone this repository:
+<pre>git clone git@github.com:deNBI/project_usage.git</pre>
+
+Next, you need to provide an `openrc` file (tested with `v3`) and save it as `usage-openrc` in your project_usage directory.
 Download it from inside *horizon* and modify it to only contain `key=value` pairs.
 Quotes around `values` are not allowed. Example:
 
@@ -33,13 +36,18 @@ OS_IDENTITY_API_VERSION=3
 #### Environment Variables
 
 1. Take a look at `.site.default.env` and copy it to `.site.env` in case you want to
-   make changes.
+   make changes.  
+   Especially `USAGE_EXPORTER_SIMPLE_VM_PROJECT_ID` and `USAGE_EXPORTER_PROJECT_DOMAINS` respectively 
+   `USAGE_EXPORTER_PROJECT_ID` should be set if you want to export SimpleVM usage data or if you want to export only from
+   specific domains.
 2. Same goes for `.shared.default.env`, copy it to `.shared.env`, request the values for
    `$PORTAL_AUTH_TOKEN` from the administrator of the portal prometheus instance. Change
    the *Grafana* credentials as well.  
-   Also, you may need to change the `EXPORTER_PORT`.
+   Also, you may need to change the `EXPORTER_PORT`, which binds the exporter ports to `EXPORTER_PORT:8080`. 
+   `EXPORTER_PORT` can also be an IP:Port value.
 
 #### Run
+To run the stack use the following command:
 ```
 bin/project_usage-compose.py prod site up --detach
 ```
