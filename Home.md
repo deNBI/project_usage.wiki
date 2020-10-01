@@ -1,17 +1,20 @@
-# Openstack Projekt Usage
+# Openstack Project Usage
 
-This repository contains the *docker-compose* scripts needed to setup a project-usage
-monitoring system. See the graphic below to understand how all components interact with
-each other. This repository is part of the master thesis "Accounting and Reporting of
+This repository contains the *docker-compose* scripts needed to set up a project-usage
+monitoring system for development, staging and production environments. 
+It can set up the site, the portal and the full stack.  
+This repository is part of the master thesis "Accounting and Reporting of
 OpenStack Cloud Instances via Prometheus".
 
-## Introduction/Tutorial
-
-[This page](Introduction) shows you to follow query the services described in the master
+## Introduction
+[This page](Introduction.md) shows you an overview of how all components interact with
+each other. It also has a step by step to follow the queries described in the master
 thesis so you can understand how the described concepts have been implemented/executed.
 
-## Helper script
+## Grafana
+[This page](Grafana.md)
 
+## Helper script
 The script ``bin/project_usage-compose.py`` is a wrapper around ``docker-compose`` and
 provides two profiles:
 

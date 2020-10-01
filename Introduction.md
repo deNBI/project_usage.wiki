@@ -1,11 +1,31 @@
 # Introduction
-
 This page will give you an introduction of the workings of all services which are part
 of the "OpenStack Credits Service" setup. It will show you how the setups of the
 master thesis *Accounting and Reporting of OpenStack Cloud Instances via Prometheus* are
-actually working with the help of the *development* profile of this repository. Please
-read the relevant sections of the thesis first and than come back here to reproduce the
-steps/follow on your local machine.
+actually working with the help of the *development* profile of this repository.
+See the graphic below to understand how all components interact with
+each other. We recommend reading the relevant sections of the thesis first and then 
+coming back here to reproduce the steps/follow on your local machine.
+
+[[/images/workflow_cc.png|workflow_cc]]  
+
+1. The usage information is obtained from the Openstack API by the Usage Exporter.
+
+2. The resources of the running machines are multiplied with weights (depending on their values). The weights are obtained from the Cloud API.
+
+3. The information is scraped by a Prometheus instance, which is hidden behind a proxy. 
+
+[[/images/workflow_portal.png|workflow_cc]]  
+
+4. The Prometheus instance is scraped by the Prometheus instance of the portal and the data gets written into the InfluxDB.
+
+5. The InfluxDB pushes the data to the credits service.
+
+6. The credits service bills the projects by updating the used credits value via the Perun attribute field.
+
+7. The credits service saves a history of billings in InfluxDB. 
+
+8. The Cloud API gets the credits values for a running project from Perun. The history can be pulled from the credits service.
 
 ## Further preparation
 
@@ -82,7 +102,7 @@ curl "http://$(container_ip site-a_prometheus_proxy)/federate?match%5B%5D=.%2A" 
 
   - [Grafana](http://localhost:3000/d/KebQA6Lmz/project-usages?orgId=1) - same
     credentials as *Site* instance
-  - [Prometheus](http://localhost:9090/graph?g0.range_input=1h&g0.expr=project_vcpu_usage&g0.tab=0)
+  - [Prometheus](http://localhost:9095/graph?g0.range_input=1h&g0.expr=project_vcpu_usage&g0.tab=0)
 
 - As of now some the both projects for which we are emulating usage values have been
   billed several times, take a look at their [credits history](http://localhost:8000/credits_history/os_credits_1)

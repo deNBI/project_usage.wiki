@@ -3,17 +3,16 @@
 ## Production Compose
 
 ### Credentials
-
 There are multiple points in the production where authentication is needed, i.e. login
-credentials for grafana and most importantly between the Portal-Prometheus and the site
+credentials for Grafana and most importantly between the Portal-Prometheus and the site
 HAProxy instance. Unfortunately Prometheus does not support expansion of environment
 values inside its configuration (see
 [prometheus/prometheus#2357](https://github.com/prometheus/prometheus/issues/2357)).
-Therefore a few steps are necessary to get started.
+Therefore, a few steps are necessary to get started.
 
 ### Site
 
-You need to provide an `openrc` file (tested with `v3`) and save it as `usage-openrc`.
+You need to provide an `openrc` file (tested with `v3`) and save it as `usage-openrc` in your project_usage directory.
 Download it from inside *horizon* and modify it to only contain `key=value` pairs.
 Quotes around `values` are not allowed. Example:
 
@@ -29,7 +28,7 @@ OS_REGION_NAME=your_region
 OS_INTERFACE=public
 OS_IDENTITY_API_VERSION=3
 ```
-(Possibly less values are needed, i would be glad about a pull request :wink:)
+(Possibly fewer values are needed, I would be glad about a pull request :wink:)
 
 #### Environment Variables
 
@@ -37,7 +36,8 @@ OS_IDENTITY_API_VERSION=3
    make changes.
 2. Same goes for `.shared.default.env`, copy it to `.shared.env`, request the values for
    `$PORTAL_AUTH_TOKEN` from the administrator of the portal prometheus instance. Change
-   the *Grafana* credentials as well.
+   the *Grafana* credentials as well.  
+   Also, you may need to change the `EXPORTER_PORT`.
 
 #### Run
 ```
@@ -69,4 +69,4 @@ curl $(docker inspect project_usage_exporter | jq --raw-output \
 **Attention**: No volumes are mounted when using the *development* profile and therefore
 all data are discard on every restart.
 
-Take a look at [Introduction](introduction) for more information.
+Take a look at [Introduction](Introduction) for more information.
