@@ -110,8 +110,8 @@ environment variables.
 You can now test if the exporter runs without any errors
 <pre>python3 ./project_usage_exporter.py --start-date-endpoint https://cloud.denbi.de/portal/public/startdate/ -p 8095 --verbose</pre>
 
-This will start the exporter using data since 12.01.2018 and it is running on port 8095. API calls will be made
-every 300s. There might come some INFO messages about projects without any data and additional DEBUG messages.
+This will start the exporter using data since the date you get from the portal start-date-endpoint and it is running on port 8095. 
+API calls will be made every 300s. There might come some INFO messages about projects without any data and additional DEBUG messages.
 
 4. Integrate the exporter into Prometheus
 In order to make our Prometheus installation aware of the exporter we have to edit the configuration.

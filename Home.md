@@ -7,12 +7,12 @@ This repository is part of the master thesis "Accounting and Reporting of
 OpenStack Cloud Instances via Prometheus".
 
 ## Introduction
-[This page](Introduction.md) shows you an overview of how all components interact with
+[[This page|Introduction]] shows you an overview of how all components interact with
 each other. It also has a step by step to follow the queries described in the master
 thesis so you can understand how the described concepts have been implemented/executed.
 
 ## Grafana
-[This page](Grafana.md)
+[[This page|Grafana]] shows you a short overview on how to use the grafana dashboard.
 
 ## Helper script
 The script ``bin/project_usage-compose.py`` is a wrapper around ``docker-compose`` and

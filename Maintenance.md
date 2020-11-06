@@ -21,8 +21,8 @@ docker kill -s HUP project_usage_prometheus_proxy_1
 
 ## Adding a new site
 
-Adding a new site/location to the monitoring setup is as simple as adding three lines to
-`prod/global_prometheus/prometheus.yml`
+Adding a new site/location to the monitoring setup is as simple as adding three lines to your prometheus.yml specified
+by your `PROMETHEUS_FILE_PATH` set in your `.portal.env`.
 
 ```yaml
 
