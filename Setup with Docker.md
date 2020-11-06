@@ -51,8 +51,6 @@ Take a look at `.shared.default.env` and copy it to `.shared.env`.
 
 Request the value for `$PORTAL_AUTH_TOKEN` from the administrator of the portal prometheus instance.  
 
-Here you may adjust the `EXPORTER_TAG` to match the OS_project_usage_exporter release.  
-
 You do not need to adjust the **grafana** credentials, as the grafana container is disabled for the site stack.  
 
 Please change `PROXY_PORT` if you do not want to access the usage data with port 80. The `PROXY_PORT` variable
