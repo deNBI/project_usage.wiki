@@ -41,11 +41,19 @@ OS_IDENTITY_API_VERSION=3
 ##### Site environment variables
 Take a look at `.site.default.env` and copy it to `.site.env` in case you want to make changes.  
 
-If you want to export usage data of SimpleVM projects, please uncomment and fill in `USAGE_EXPORTER_SIMPLE_VM_PROJECT_ID`
-with the ID of the SimpleVM pool project. Also you will need to uncomment the `USAGE_EXPORTER_SIMPLE_VM_PROJECT_TAG=project_name` line.  
+`USAGE_EXPORTER_PROJECT_DOMAINS` is commented in and the default value set in the exporter application is
+`elixir`.
+If the OpenStack projects are running in a different domain, uncomment the field and add the appropriate domain.  
+In case the OpenStack user in your openrc file is not allowed to list all domains, you need to uncomment
+`USAGE_EXPORTER_PROJECT_DOMAIN_ID` and add the appropriate ID of the domain. **Please note:** in that case only the usage data from
+the projects of that specific domain will be exported and from no other domain.
 
-`USAGE_EXPORTER_PROJECT_DOMAINS` respectively `USAGE_EXPORTER_PROJECT_ID` should be set if you want to export usage data only from
-specific domains.
+If you want to export usage data of SimpleVM projects, please uncomment and fill in `USAGE_EXPORTER_SIMPLE_VM_PROJECT_ID`
+with the ID of the SimpleVM pool project.
+Further, add the domain where the SimpleVM pool project is running to `USAGE_EXPORTER_PROJECT_DOMAINS` 
+and uncomment the `USAGE_EXPORTER_SIMPLE_VM_PROJECT_TAG=project_name` line.  
+In case you are using the `USAGE_EXPORTER_PROJECT_DOMAIN_ID` field, the SimpleVM pool project needs to run
+in the specified domain.
 ##### Shared environment variables
 Take a look at `.shared.default.env` and copy it to `.shared.env`.  
 
